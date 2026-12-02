@@ -8,8 +8,8 @@
         role="img"
         aria-labelledby="descId"
       >
-        <title id="titleId">Estad&#237;sticas en GitHub, Rank: C</title>
-        <desc id="descId">Estrellas totales: 0, Commits totales  : 77, PRs totales: 13, Issues totales: 0, Contribuciones en (el a&#241;o pasado): 0</desc>
+        <title id="titleId">Estad&#237;sticas en GitHub, Rank: C+</title>
+        <desc id="descId">Estrellas totales: 0, Commits totales  : 90, PRs totales: 17, Issues totales: 18, Contribuciones en (el a&#241;o pasado): 0</desc>
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
@@ -73,7 +73,7 @@
         stroke-dashoffset: 251.32741228718345;
       }
       to {
-        stroke-dashoffset: 235.29798077313242;
+        stroke-dashoffset: 204.78971345450796;
       }
     }
   
@@ -173,7 +173,7 @@
         x="274.01"
         y="12.5"
         data-testid="commits"
-      >77</text>
+      >90</text>
     </g>
   </g><g transform="translate(0, 50)">
     <g class="stagger" style="animation-delay: 750ms" transform="translate(25, 0)">
@@ -188,7 +188,7 @@
         x="274.01"
         y="12.5"
         data-testid="prs"
-      >13</text>
+      >17</text>
     </g>
   </g><g transform="translate(0, 75)">
     <g class="stagger" style="animation-delay: 900ms" transform="translate(25, 0)">
@@ -203,7 +203,7 @@
         x="274.01"
         y="12.5"
         data-testid="issues"
-      >0</text>
+      >18</text>
     </g>
   </g><g transform="translate(0, 100)">
     <g class="stagger" style="animation-delay: 1050ms" transform="translate(25, 0)">
