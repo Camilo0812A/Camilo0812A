@@ -10,6 +10,8 @@ on:
       - .github/workflows/stats.yml
       - .github/scripts/streak-card.mjs
 
+# Opcional: crea un secreto STATS_TOKEN (token personal con permiso read:user) para que
+# las tarjetas y la racha cuenten también las contribuciones privadas.
 permissions:
   contents: write
 
@@ -28,18 +30,18 @@ jobs:
         uses: stats-organization/github-readme-stats-action@v2.1.0
         with:
           card: stats
-          options: username=${{ github.repository_owner }}&show_icons=true&include_all_commits=true&hide_rank=true&custom_title=Estadísticas en GitHub&card_width=380&bg_color=00000000&hide_border=true&disable_animations=true&locale=es&title_color=c8a24a&text_color=e6edf3&icon_color=e0575d
+          options: username=${{ github.repository_owner }}&show_icons=true&include_all_commits=true&hide_rank=true&hide=contribs&custom_title=Estadísticas en GitHub&card_width=380&bg_color=00000000&hide_border=true&disable_animations=true&locale=es&title_color=c8a24a&text_color=e6edf3&icon_color=e0575d
           path: assets/stats/stats-dark.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
           fail_on_error: true
 
       - name: Tarjeta de estadísticas (tema claro)
         uses: stats-organization/github-readme-stats-action@v2.1.0
         with:
           card: stats
-          options: username=${{ github.repository_owner }}&show_icons=true&include_all_commits=true&hide_rank=true&custom_title=Estadísticas en GitHub&card_width=380&bg_color=00000000&hide_border=true&disable_animations=true&locale=es&title_color=9a7a2c&text_color=1f2328&icon_color=b4232a
+          options: username=${{ github.repository_owner }}&show_icons=true&include_all_commits=true&hide_rank=true&hide=contribs&custom_title=Estadísticas en GitHub&card_width=380&bg_color=00000000&hide_border=true&disable_animations=true&locale=es&title_color=9a7a2c&text_color=1f2328&icon_color=b4232a
           path: assets/stats/stats-light.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
           fail_on_error: true
 
       - name: Tarjeta de lenguajes más usados (tema oscuro)
@@ -48,7 +50,7 @@ jobs:
           card: top-langs
           options: username=${{ github.repository_owner }}&layout=compact&langs_count=8&custom_title=Lenguajes más usados&card_width=300&bg_color=00000000&hide_border=true&disable_animations=true&locale=es&title_color=c8a24a&text_color=e6edf3&icon_color=e0575d
           path: assets/stats/top-langs-dark.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
           fail_on_error: true
 
       - name: Tarjeta de lenguajes más usados (tema claro)
@@ -57,12 +59,12 @@ jobs:
           card: top-langs
           options: username=${{ github.repository_owner }}&layout=compact&langs_count=8&custom_title=Lenguajes más usados&card_width=300&bg_color=00000000&hide_border=true&disable_animations=true&locale=es&title_color=9a7a2c&text_color=1f2328&icon_color=b4232a
           path: assets/stats/top-langs-light.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
           fail_on_error: true
 
       - name: Tarjetas de racha (tema oscuro y claro)
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
         run: node .github/scripts/streak-card.mjs "${{ github.repository_owner }}" assets/stats/streak-dark.svg assets/stats/streak-light.svg
 
       - name: Guardar cambios
